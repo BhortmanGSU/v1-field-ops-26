@@ -1,7 +1,7 @@
 import { renderSimulatorView } from "./simulator.js";
 
 const STORAGE_KEY = "v1_field_ops_state_v2";
-const UNLOCK_KEY = "v1_field_ops_unlocked_v4";
+const UNLOCK_KEY = "v1_field_ops_unlocked_v5";
 
 let DATA = null;
 
@@ -241,7 +241,7 @@ function renderOverview(el) {
 }
 
 function renderTruck(el) {
-  const { TRUCK_UNITS, POWER_LOADS, BOOTH_MONITORS, VENUE_HIGHLIGHTS } = DATA;
+  const { TRUCK_UNITS, POWER_LOADS, BOOTH_MONITORS, VENUE_HIGHLIGHTS, TRUCK_IO_BAYS } = DATA;
   el.innerHTML = `
     <div class="hero" style="min-height:220px;">
       <img class="hero-bg" src="assets/truck-shading-bay.jpg" alt="4-seat video shading bay" />
@@ -289,6 +289,144 @@ function renderTruck(el) {
         </div>
       `
       ).join("")}
+    </div>
+
+    <!-- Official Side-of-Truck Exterior I/O Bays & Router Crosspoints -->
+    <div class="card" style="margin-top:16px;">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Side-of-Truck Exterior I/O Panels &amp; EQX Router Tailgate Map</h2>
+          <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px;">${TRUCK_IO_BAYS.sourceNote}</div>
+        </div>
+        <span class="chip cyan">OFFICIAL GCV SPECS + SURVEY</span>
+      </div>
+
+      <!-- Exterior Side-of-Truck Visual Bay Diagram -->
+      <div class="stadium-svg-wrap" style="margin-bottom:14px;">
+        <div class="mono" style="font-size:11px;color:#7dd3fc;padding:2px 6px 6px;">PEACOCK A-UNIT &amp; GCV B2 — CURBSIDE / EXTERIOR I/O BAY ARCHITECTURE</div>
+        <svg viewBox="0 0 920 190" style="width:100%;height:auto;">
+          <rect x="8" y="10" width="625" height="170" rx="8" fill="#0d1524" stroke="#38bdf8" stroke-width="2" />
+          <text x="320" y="29" text-anchor="middle" fill="#7dd3fc" font-size="11.5" font-family="monospace" font-weight="800">PEACOCKONE A-UNIT EXTERIOR I/O BELLY / TAILGATE BAYS (53' EXPANDO)</text>
+
+          <rect x="20" y="40" width="114" height="126" rx="5" fill="rgba(245,158,11,0.12)" stroke="#f59e0b" />
+          <text x="77" y="59" text-anchor="middle" fill="#fcd34d" font-size="10" font-family="monospace" font-weight="700">SMPTE / CAM</text>
+          <text x="77" y="78" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-family="monospace">23× LEMO 3K</text>
+          <text x="77" y="95" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-family="monospace">23× SHEDs</text>
+          <text x="77" y="114" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-family="monospace">18 Show SMPTE</text>
+          <text x="77" y="128" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-family="monospace">+ 7a/8a Jumpers</text>
+          <text x="77" y="152" text-anchor="middle" fill="#fcd34d" font-size="8.5" font-family="monospace">FRONT / ENG</text>
+
+          <rect x="142" y="40" width="136" height="126" rx="5" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" />
+          <text x="210" y="59" text-anchor="middle" fill="#7dd3fc" font-size="10" font-family="monospace" font-weight="700">HD-SDI COAX (BNC)</text>
+          <text x="210" y="79" text-anchor="middle" fill="#ffffff" font-size="9.5" font-family="monospace">IN: 187–222 (36)</text>
+          <text x="210" y="97" text-anchor="middle" fill="#ffffff" font-size="9.5" font-family="monospace">OUT: 199–288 (90)</text>
+          <text x="210" y="115" text-anchor="middle" fill="#bae6fd" font-size="9" font-family="monospace">HD/ANA: 291–342</text>
+          <text x="210" y="135" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-family="monospace">Direct -> EQX 3G</text>
+          <text x="210" y="152" text-anchor="middle" fill="#7dd3fc" font-size="8.5" font-family="monospace">TX / TNT / DVSPORT</text>
+
+          <rect x="286" y="40" width="114" height="126" rx="5" fill="rgba(34,197,94,0.12)" stroke="#22c55e" />
+          <text x="343" y="59" text-anchor="middle" fill="#86efac" font-size="10" font-family="monospace" font-weight="700">GCV T2T &amp; SM</text>
+          <text x="343" y="79" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-family="monospace">T2T A↔B↔B2</text>
+          <text x="343" y="97" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-family="monospace">TAC / ST / LC</text>
+          <text x="343" y="115" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-family="monospace">Switch 1G EPL</text>
+          <text x="343" y="129" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-family="monospace">Lumen 1G B/U</text>
+          <text x="343" y="152" text-anchor="middle" fill="#86efac" font-size="8.5" font-family="monospace">SKY / SDF / ROBO</text>
+
+          <rect x="408" y="40" width="118" height="126" rx="5" fill="rgba(239,68,68,0.12)" stroke="#ef4444" />
+          <text x="467" y="59" text-anchor="middle" fill="#fca5a5" font-size="10" font-family="monospace" font-weight="700">AUDIO / COMMS</text>
+          <text x="467" y="78" text-anchor="middle" fill="#e2e8f0" font-size="9" font-family="monospace">Hydra2 Fiber (3)</text>
+          <text x="467" y="95" text-anchor="middle" fill="#e2e8f0" font-size="9" font-family="monospace">DT-12 · 128 I/O</text>
+          <text x="467" y="112" text-anchor="middle" fill="#e2e8f0" font-size="9" font-family="monospace">AES / MADI</text>
+          <text x="467" y="129" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-family="monospace">ADAM 368 · RVON</text>
+          <text x="467" y="152" text-anchor="middle" fill="#fca5a5" font-size="8.5" font-family="monospace">TIF / POTS / VoIP</text>
+
+          <rect x="534" y="40" width="88" height="126" rx="5" fill="rgba(245,158,11,0.18)" stroke="#f59e0b" />
+          <text x="578" y="60" text-anchor="middle" fill="#fcd34d" font-size="10" font-family="monospace" font-weight="700">POWER</text>
+          <text x="578" y="84" text-anchor="middle" fill="#ffffff" font-size="10" font-family="monospace" font-weight="700">3Φ 208V</text>
+          <text x="578" y="102" text-anchor="middle" fill="#fcd34d" font-size="10.5" font-family="monospace" font-weight="800">400A</text>
+          <text x="578" y="120" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-family="monospace">(or 2×200A)</text>
+          <text x="578" y="138" text-anchor="middle" fill="#e2e8f0" font-size="8.5" font-family="monospace">Cam-Lok 150'</text>
+          <text x="578" y="154" text-anchor="middle" fill="#fcd34d" font-size="8.5" font-family="monospace">VIA CES UPS</text>
+
+          <!-- GCV B2 Curbside 14RU I/O -->
+          <rect x="646" y="10" width="266" height="170" rx="8" fill="#0d1524" stroke="#f59e0b" stroke-width="2" />
+          <text x="779" y="29" text-anchor="middle" fill="#fcd34d" font-size="11.5" font-family="monospace" font-weight="800">GCV B2 CURBSIDE I/O (2025)</text>
+          <rect x="660" y="40" width="144" height="126" rx="5" fill="rgba(56,189,248,0.1)" stroke="#38bdf8" />
+          <text x="732" y="60" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-family="monospace" font-weight="800">14RU I/O PANEL</text>
+          <text x="732" y="80" text-anchor="middle" fill="#e2e8f0" font-size="9" font-family="monospace">Curbside Front Stairs</text>
+          <text x="732" y="96" text-anchor="middle" fill="#e2e8f0" font-size="9" font-family="monospace">Adjacent to EIC Desk</text>
+          <text x="732" y="114" text-anchor="middle" fill="#bae6fd" font-size="9" font-family="monospace">Xenon 64×64 + 96 Xlink</text>
+          <text x="732" y="131" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-family="monospace">64×64 AES / Analog</text>
+          <text x="732" y="152" text-anchor="middle" fill="#86efac" font-size="9" font-family="monospace">GCV T2T Fiber Link</text>
+
+          <rect x="812" y="40" width="88" height="126" rx="5" fill="rgba(245,158,11,0.15)" stroke="#f59e0b" />
+          <text x="856" y="62" text-anchor="middle" fill="#fcd34d" font-size="9.5" font-family="monospace" font-weight="700">B2 POWER</text>
+          <text x="856" y="86" text-anchor="middle" fill="#ffffff" font-size="10" font-family="monospace" font-weight="700">3Φ 208V</text>
+          <text x="856" y="105" text-anchor="middle" fill="#fcd34d" font-size="10.5" font-family="monospace" font-weight="800">200A</text>
+          <text x="856" y="126" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-family="monospace">Under EIC Bay</text>
+          <text x="856" y="144" text-anchor="middle" fill="#e2e8f0" font-size="8.5" font-family="monospace">VIA CES UPS</text>
+        </svg>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:14px;">
+        ${TRUCK_IO_BAYS.bays
+          .map(
+            (b) => `
+          <div style="background:var(--bg-elev);border:1px solid var(--border);border-radius:8px;padding:12px;">
+            <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:5px;">
+              <strong style="font-size:13px;color:var(--text);">${b.unit}</strong>
+              <span class="chip ${b.badge}" style="font-size:10px;padding:2px 7px;">${b.connector}</span>
+            </div>
+            <div class="mono" style="font-size:11px;color:#bae6fd;margin-bottom:6px;">${b.capacity}</div>
+            <div style="font-size:12px;color:#cbd5e1;">${b.showUsage}</div>
+          </div>
+        `
+          )
+          .join("")}
+      </div>
+
+      <div class="mono" style="font-size:11px;color:var(--text-muted);margin-bottom:6px;">OFFICIAL PEACOCKONE EXTERNAL ROUTER I/O RANGES (PEACOCK-ROUTER.PDF)</div>
+      <div class="table-wrap" style="margin-bottom:16px;">
+        <table>
+          <thead><tr><th>Router I/O Block</th><th>Ports</th><th>Direction / Type</th><th>Fiesta Bowl Show Assignment</th></tr></thead>
+          <tbody>
+            ${TRUCK_IO_BAYS.routerIoRanges
+              .map(
+                (r) => `
+              <tr>
+                <td class="mono"><strong>${r.block}</strong></td>
+                <td class="mono">${r.count}</td>
+                <td class="mono" style="color:var(--signal-cyan);">${r.type}</td>
+                <td style="font-size:12px;color:#cbd5e1;">${r.typicalUse}</td>
+              </tr>
+            `
+              )
+              .join("")}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mono" style="font-size:11px;color:var(--text-muted);margin-bottom:6px;">OFFICIAL PEACOCKONE VIDEO SHADING MONITOR WALL (PEACOCK-VIDEO-MONITOR-WALL.PDF · 8 COLUMNS × 3 ROWS)</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Col</th><th>Row A (4-Way Quads)</th><th>Row B (8-Way Splits)</th><th>Row C (Dedicated Shading Mon)</th><th>Recommended Seat</th></tr></thead>
+          <tbody class="mono">
+            ${TRUCK_IO_BAYS.videoMonitorWall
+              .map(
+                (w) => `
+              <tr>
+                <td><strong>${w.col}</strong></td>
+                <td>${w.rowA}</td>
+                <td>${w.rowB}</td>
+                <td style="color:#86efac;"><strong>${w.rowC}</strong></td>
+                <td style="color:#fcd34d;">${w.seat}</td>
+              </tr>
+            `
+              )
+              .join("")}
+          </tbody>
+        </table>
+      </div>
     </div>
 
     <div class="card" style="margin-top:16px;">
@@ -1267,7 +1405,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const cachedPlain = localStorage.getItem(UNLOCK_KEY);
     if (cachedPlain) {
       const parsed = JSON.parse(cachedPlain);
-      if (parsed && parsed.EVENT_META && parsed.CAMERAS && parsed.SMPTE_CABLING_SHEET) {
+      if (parsed && parsed.EVENT_META && parsed.CAMERAS && parsed.SMPTE_CABLING_SHEET && parsed.TRUCK_IO_BAYS) {
         showUnlockedApp(parsed);
       }
     }
