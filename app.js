@@ -1,7 +1,7 @@
 import { renderSimulatorView } from "./simulator.js";
 
 const STORAGE_KEY = "v1_field_ops_state_v2";
-const UNLOCK_KEY = "v1_field_ops_unlocked_v2";
+const UNLOCK_KEY = "v1_field_ops_unlocked_v3";
 
 let DATA = null;
 

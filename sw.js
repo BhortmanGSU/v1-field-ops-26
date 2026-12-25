@@ -1,4 +1,4 @@
-const CACHE_NAME = "v1-field-ops-cache-v2";
+const CACHE_NAME = "v1-field-ops-cache-v3";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
@@ -29,19 +29,18 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
+// Network-first so updates land immediately while online; falls back to cache offline in the TV truck
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   event.respondWith(
-    caches.match(event.request).then(
-      (cached) =>
-        cached ||
-        fetch(event.request)
-          .then((resp) => {
-            const copy = resp.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
-            return resp;
-          })
-          .catch(() => caches.match("./index.html"))
-    )
+    fetch(event.request)
+      .then((resp) => {
+        if (resp && resp.status === 200) {
+          const copy = resp.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
+        }
+        return resp;
+      })
+      .catch(() => caches.match(event.request).then((c) => c || caches.match("./index.html")))
   );
 });
