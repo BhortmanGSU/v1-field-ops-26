@@ -1,7 +1,8 @@
 import { renderSimulatorView } from "./simulator.js";
+import { renderWorkbenchView } from "./workbench.js";
 
 const STORAGE_KEY = "v1_field_ops_state_v2";
-const UNLOCK_KEY = "v1_field_ops_unlocked_v5";
+const UNLOCK_KEY = "v1_field_ops_unlocked_v6";
 
 let DATA = null;
 
@@ -79,6 +80,15 @@ const appState = {
   txFilter: "all",
   smpteFilter: "all",
   jbtNotes: saved.jbtNotes || {},
+  workbench: {
+    group: "all",
+    query: "",
+    selectedId: null,
+    showAddForm: false,
+    entries: saved.wbEntries || {},
+    customChains: saved.wbCustomChains || [],
+    photos: saved.wbPhotos || []
+  },
   scheduleDay: "wed",
   scheduleTz: "MT",
   scheduleVideoOnly: false,
@@ -87,10 +97,11 @@ const appState = {
 
 const TABS = [
   { id: "overview", icon: "◉", label: "Overview & Alerts" },
+  { id: "workbench", icon: "⟁", label: "I/O & Signal Flow" },
   { id: "simulator", icon: "◎", label: "Venue & Shading Sim" },
   { id: "truck", icon: "▣", label: "Truck & Gear" },
   { id: "venue", icon: "◈", label: "Venue Infrastructure" },
-  { id: "signals", icon: "⇄", label: "Signal Flow & TX/RX" },
+  { id: "signals", icon: "⇄", label: "TX / RX & Reference" },
   { id: "playbook", icon: "✓", label: "V1 HDR Playbook" },
   { id: "schedule", icon: "◷", label: "Ops Schedule" },
   { id: "contacts", icon: "☎", label: "Crew, Comms & EAP" }
@@ -1357,7 +1368,19 @@ function render() {
   const root = document.getElementById("viewRoot");
 
   if (appState.tab === "overview") renderOverview(root);
-  else if (appState.tab === "simulator") {
+  else if (appState.tab === "workbench") {
+    renderWorkbenchView(root, DATA, appState.workbench, (patch, shouldRender) => {
+      appState.workbench = { ...appState.workbench, ...patch };
+      if (patch.entries !== undefined || patch.customChains !== undefined || patch.photos !== undefined) {
+        saveState({
+          wbEntries: appState.workbench.entries,
+          wbCustomChains: appState.workbench.customChains,
+          wbPhotos: appState.workbench.photos
+        });
+      }
+      if (shouldRender) render();
+    });
+  } else if (appState.tab === "simulator") {
     renderSimulatorView(root, DATA, appState.sim, (patch) => {
       appState.sim = { ...appState.sim, ...patch };
       render();
@@ -1422,7 +1445,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const cachedPlain = localStorage.getItem(UNLOCK_KEY);
     if (cachedPlain) {
       const parsed = JSON.parse(cachedPlain);
-      if (parsed && parsed.EVENT_META && parsed.CAMERAS && parsed.SMPTE_CABLING_SHEET && parsed.TRUCK_IO_BAYS) {
+      if (parsed && parsed.EVENT_META && parsed.CAMERAS && parsed.SMPTE_CABLING_SHEET && parsed.TRUCK_IO_BAYS && parsed.WORKBENCH_CHAINS) {
         showUnlockedApp(parsed);
       }
     }

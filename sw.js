@@ -1,10 +1,11 @@
-const CACHE_NAME = "v1-field-ops-cache-v6";
+const CACHE_NAME = "v1-field-ops-cache-v7";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./payload.enc.json",
   "./simulator.js",
+  "./workbench.js",
   "./app.js",
   "./manifest.webmanifest",
   "./assets/icon.svg",
