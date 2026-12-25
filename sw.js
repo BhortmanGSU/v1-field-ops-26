@@ -1,4 +1,4 @@
-const CACHE_NAME = "v1-field-ops-cache-v3";
+const CACHE_NAME = "v1-field-ops-cache-v4";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",

@@ -1,7 +1,7 @@
 import { renderSimulatorView } from "./simulator.js";
 
 const STORAGE_KEY = "v1_field_ops_state_v2";
-const UNLOCK_KEY = "v1_field_ops_unlocked_v3";
+const UNLOCK_KEY = "v1_field_ops_unlocked_v4";
 
 let DATA = null;
 
@@ -77,6 +77,8 @@ const appState = {
   },
   txQuery: "",
   txFilter: "all",
+  smpteFilter: "all",
+  jbtNotes: saved.jbtNotes || {},
   scheduleDay: "wed",
   scheduleTz: "MT",
   scheduleVideoOnly: false,
@@ -535,7 +537,7 @@ function renderVenue(el) {
 }
 
 function renderSignals(el) {
-  const { TX_PATHS, RX_RETURNS, SSMO_ENCODERS, BMR_ROUTERS, FEED_OBLIGATIONS, VENUE_HIGHLIGHTS } = DATA;
+  const { TX_PATHS, RX_RETURNS, SSMO_ENCODERS, BMR_ROUTERS, FEED_OBLIGATIONS, VENUE_HIGHLIGHTS, VENUE_JBT_NOTES, SMPTE_CABLING_SHEET } = DATA;
   const q = appState.txQuery.trim().toLowerCase();
   const filteredTx = TX_PATHS.filter((row) => {
     if (appState.txFilter === "gpo" && row.tally === "NO") return false;
@@ -543,6 +545,14 @@ function renderSignals(el) {
     if (!q) return true;
     return `${row.tx} ${row.path} ${row.tally} ${row.notes} ${row.audioSummary}`.toLowerCase().includes(q);
   });
+
+  const filteredSmpte = SMPTE_CABLING_SHEET.filter((row) => {
+    if (appState.smpteFilter === "smpte") return row.cableGroup === "smpte";
+    if (appState.smpteFilter === "sm") return row.cableGroup === "sm";
+    if (appState.smpteFilter === "special") return Boolean(row.arrival || row.platform);
+    return true;
+  });
+  const verifiedRuns = SMPTE_CABLING_SHEET.filter((r) => appState.jbtNotes[r.id]?.ok).length;
 
   el.innerHTML = `
     <div class="card">
@@ -724,6 +734,80 @@ function renderSignals(el) {
     <div class="card">
       <div class="card-header">
         <div>
+          <h2 class="card-title">SMPTE, Fiber &amp; State Farm Stadium Venue JBT Patch Matrix</h2>
+          <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px;">
+            Complete Page 12 cabling breakdown (18 SMPTE drops incl. 7a/8a arrivals + 11 SM/SHED/Mux fiber runs) with editable House JBT &amp; Truck Port walkthrough fields saved locally on your device.
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <span class="chip ${verifiedRuns === SMPTE_CABLING_SHEET.length ? "green" : "cyan"}">${verifiedRuns} / ${SMPTE_CABLING_SHEET.length} VERIFIED</span>
+          <button class="btn" id="exportJbtBtn">↗ Copy JBT Patch Log</button>
+        </div>
+      </div>
+
+      <div style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.3);border-radius:8px;padding:12px 14px;margin-bottom:14px;">
+        <div class="mono" style="font-size:11px;color:#fcd34d;font-weight:700;margin-bottom:5px;">STATE FARM STADIUM — VENUE JBT &amp; FIBER FIELD NOTES (VERIFIED INDUSTRY INTEL)</div>
+        <p style="margin:0 0 10px;font-size:12.5px;color:#fef3c7;">${VENUE_JBT_NOTES.summary}</p>
+        <div class="grid-2" style="gap:10px;">
+          ${VENUE_JBT_NOTES.bullets
+            .map(
+              (b) => `
+            <div style="background:rgba(9,13,20,0.65);border:1px solid var(--border);border-radius:6px;padding:9px 11px;">
+              <strong style="font-size:12px;color:#7dd3fc;display:block;margin-bottom:3px;">${b.title}</strong>
+              <span style="font-size:12px;color:#cbd5e1;">${b.text}</span>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+      </div>
+
+      <div class="sim-toolbar">
+        <button class="filter-pill ${appState.smpteFilter === "all" ? "active" : ""}" data-smptefilter="all">All Runs (${SMPTE_CABLING_SHEET.length})</button>
+        <button class="filter-pill ${appState.smpteFilter === "smpte" ? "active" : ""}" data-smptefilter="smpte">SMPTE Hybrid (${SMPTE_CABLING_SHEET.filter((r) => r.cableGroup === "smpte").length})</button>
+        <button class="filter-pill ${appState.smpteFilter === "sm" ? "active" : ""}" data-smptefilter="sm">SM / SHED / Fiber (${SMPTE_CABLING_SHEET.filter((r) => r.cableGroup === "sm").length})</button>
+        <button class="filter-pill ${appState.smpteFilter === "special" ? "active" : ""}" data-smptefilter="special">Arrivals &amp; Platforms (7a/8a/16/17)</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>OK</th>
+              <th>Show / Svc</th>
+              <th>Position &amp; Op</th>
+              <th>Cable</th>
+              <th>House JBT / Box #</th>
+              <th>Truck Port / CCU</th>
+              <th>Walkthrough Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filteredSmpte
+              .map((r) => {
+                const entry = appState.jbtNotes[r.id] || {};
+                const badgeCls = r.cableGroup === "smpte" ? "amber" : "cyan";
+                return `
+                  <tr style="${entry.ok ? "opacity:0.65;" : ""}">
+                    <td><input type="checkbox" data-jbt-ok="${r.id}" ${entry.ok ? "checked" : ""} style="width:16px;height:16px;accent-color:#22c55e;cursor:pointer;" /></td>
+                    <td class="mono"><strong>#${r.show}</strong><div style="font-size:10.5px;color:var(--text-muted);">Svc ${r.svc}</div></td>
+                    <td><strong>${r.pos}</strong><div style="font-size:11px;color:var(--text-muted);">${r.model} · ${r.op}</div></td>
+                    <td class="mono"><span class="chip ${badgeCls}" style="padding:2px 7px;font-size:10.5px;">${r.cable}</span></td>
+                    <td><input type="text" class="jbt-input mono" data-jbt-box="${r.id}" placeholder="e.g. JBT-W50 / Temp" value="${(entry.box || "").replace(/"/g, "&quot;")}" /></td>
+                    <td><input type="text" class="jbt-input mono" data-jbt-port="${r.id}" placeholder="e.g. CCU-1 / IO-4" value="${(entry.port || "").replace(/"/g, "&quot;")}" /></td>
+                    <td style="font-size:11.5px;color:#cbd5e1;">${r.defaultNote}</td>
+                  </tr>
+                `;
+              })
+              .join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
           <h2 class="card-title">Complete REMI Transmission Matrix (TX 1–30 · All 1080p 59.94 HDR)</h2>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
@@ -775,6 +859,50 @@ function renderSignals(el) {
       render();
     });
   });
+
+  el.querySelectorAll("[data-smptefilter]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      appState.smpteFilter = btn.dataset.smptefilter;
+      render();
+    });
+  });
+
+  const updateJbt = (id, patch, shouldRender = false) => {
+    appState.jbtNotes[id] = { ...(appState.jbtNotes[id] || {}), ...patch };
+    saveState({ jbtNotes: appState.jbtNotes });
+    if (shouldRender) render();
+  };
+
+  el.querySelectorAll("[data-jbt-ok]").forEach((cb) => {
+    cb.addEventListener("change", (e) => updateJbt(e.target.dataset.jbtOk, { ok: e.target.checked }, true));
+  });
+  el.querySelectorAll("[data-jbt-box]").forEach((inp) => {
+    inp.addEventListener("input", (e) => updateJbt(e.target.dataset.jbtBox, { box: e.target.value }, false));
+  });
+  el.querySelectorAll("[data-jbt-port]").forEach((inp) => {
+    inp.addEventListener("input", (e) => updateJbt(e.target.dataset.jbtPort, { port: e.target.value }, false));
+  });
+
+  const exportJbtBtn = el.querySelector("#exportJbtBtn");
+  if (exportJbtBtn) {
+    exportJbtBtn.addEventListener("click", async () => {
+      const lines = [
+        "STATE FARM STADIUM — SMPTE / FIBER & JBT PATCH LOG",
+        ...SMPTE_CABLING_SHEET.map((r) => {
+          const e = appState.jbtNotes[r.id] || {};
+          return `${e.ok ? "[OK]" : "[  ]"} Cam #${r.show} (Svc ${r.svc}) | ${r.pos} | ${r.cable} | JBT: ${e.box || "TBD"} | Truck: ${e.port || "TBD"}`;
+        })
+      ].join("\n");
+      try {
+        await navigator.clipboard.writeText(lines);
+        const orig = exportJbtBtn.textContent;
+        exportJbtBtn.textContent = "✓ Copied Patch Log";
+        setTimeout(() => (exportJbtBtn.textContent = orig), 2200);
+      } catch {
+        alert(lines);
+      }
+    });
+  }
 }
 
 function renderPlaybook(el) {
@@ -1139,7 +1267,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const cachedPlain = localStorage.getItem(UNLOCK_KEY);
     if (cachedPlain) {
       const parsed = JSON.parse(cachedPlain);
-      if (parsed && parsed.EVENT_META && parsed.CAMERAS) {
+      if (parsed && parsed.EVENT_META && parsed.CAMERAS && parsed.SMPTE_CABLING_SHEET) {
         showUnlockedApp(parsed);
       }
     }

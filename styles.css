@@ -932,3 +932,20 @@ tbody tr:hover { background: rgba(56, 189, 248, 0.05); }
   padding: 11px 16px;
   font-size: 14px;
 }
+
+/* Walkthrough JBT / Port inline input */
+.jbt-input {
+  width: 122px;
+  max-width: 100%;
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: #090d14;
+  color: var(--text);
+  font-size: 11.5px;
+}
+
+.jbt-input:focus {
+  outline: none;
+  border-color: var(--signal-cyan);
+}
