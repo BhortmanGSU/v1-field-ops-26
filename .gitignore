@@ -1,0 +1,6 @@
+# Never commit local plaintext survey data or build scripts
+data.js
+scripts/
+*.bak
+.DS_Store
+Thumbs.db

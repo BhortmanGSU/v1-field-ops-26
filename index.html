@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>V1 Field Ops · Crew Access</title>
+  <meta name="description" content="Protected offline broadcast video engineering field guide." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#090d14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="V1 Field Ops" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="apple-touch-icon" href="./assets/icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- AES-256-GCM Crew Passcode Lock Gate -->
+  <section class="lock-gate" id="lockGate" aria-label="Crew Access Gate">
+    <div class="lock-card">
+      <div class="lock-header">
+        <div class="brand-mark" style="width:44px;height:44px;font-size:17px;">V1</div>
+        <div>
+          <h1 style="margin:0;font-size:19px;letter-spacing:-0.01em;">V1 Field Ops</h1>
+          <div class="mono" style="font-size:11.5px;color:var(--text-muted);">PROTECTED CREW BRIEF · AES-256-GCM</div>
+        </div>
+      </div>
+      <p style="font-size:13px;color:#cbd5e1;margin:0 0 16px;">
+        Enter the crew passcode to decrypt the technical survey, camera/HDR simulator, routing matrix, and crew directory locally on your device.
+      </p>
+      <form id="unlockForm" autocomplete="off">
+        <label for="pinInput" class="mono" style="display:block;font-size:11px;color:var(--text-muted);margin-bottom:6px;">CREW PASSCODE</label>
+        <input
+          id="pinInput"
+          type="password"
+          class="lock-input mono"
+          placeholder="Enter crew PIN..."
+          autocomplete="current-password"
+          autocapitalize="characters"
+          spellcheck="false"
+          required
+          autofocus
+        />
+        <label class="lock-remember">
+          <input type="checkbox" id="rememberDevice" checked />
+          <span>Remember unlock on this device (works offline inside TV truck)</span>
+        </label>
+        <div id="pinError" class="lock-error" role="alert"></div>
+        <button type="submit" class="btn primary lock-submit" id="unlockBtn">Unlock Field Guide</button>
+      </form>
+      <div class="mono" style="font-size:10.5px;color:var(--text-dim);margin-top:14px;text-align:center;">
+        Encrypted client-side (PBKDF2-SHA256 · 300k iters) · Zero plaintext crew data hosted publicly
+      </div>
+    </div>
+  </section>
+
+  <!-- Main App Shell (hidden until decrypted) -->
+  <div class="app-shell" id="appShell" style="display:none;">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">V1</div>
+        <div>
+          <div class="brand-title" id="brandTitle">V1 FIELD OPS</div>
+          <div class="brand-sub" id="brandSub">BROADCAST ENGINEERING</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="sidebarNav" aria-label="Primary Navigation"></nav>
+
+      <div class="sidebar-footer">
+        <div class="status-pill">
+          <span class="pulse-dot"></span>
+          <span>OFFLINE PWA READY</span>
+        </div>
+        <div class="mono" id="sidebarMeta" style="font-size:10.5px;color:var(--text-dim);padding:0 4px;"></div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-meta" id="topbarMeta"></div>
+        <div class="topbar-actions">
+          <button class="btn primary" id="installBtn" style="display:none;">⬇ Install PWA</button>
+          <button class="btn" id="shareBtn">↗ Copy Link</button>
+          <button class="btn" id="printBtn">⎙ Print</button>
+          <button class="btn" id="lockBtn" title="Lock and clear cached decryption on this device">🔒 Lock</button>
+        </div>
+      </header>
+
+      <main class="content" id="viewRoot"></main>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile Navigation" style="display:none;"></nav>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="Expanded reference visual" />
+      <div class="lightbox-bar">
+        <span id="lightboxCaption" style="font-size:12.5px;color:#cbd5e1;"></span>
+        <button class="btn" id="lightboxClose">✕ Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
