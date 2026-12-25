@@ -427,6 +427,23 @@ function renderTruck(el) {
           </tbody>
         </table>
       </div>
+      <div class="mono" style="font-size:11px;color:var(--text-muted);margin:16px 0 8px;">OFFICIAL GAME CREEK VIDEO CAD FLOORPLANS (CLICK TO ZOOM FULL-SCREEN)</div>
+      <div class="grid-2">
+        <div class="media-card" onclick="openLightbox('assets/peacock-cad.png', 'Official Game Creek Video PeacockOne A-Unit (64×24) & B-Unit (72×19) CAD Schematic')">
+          <img src="assets/peacock-cad.png" alt="PeacockOne Official CAD Schematic" style="background:#ffffff;object-fit:contain;padding:6px;" />
+          <div class="media-caption">
+            <strong>PeacockOne A &amp; B — Official CAD</strong>
+            <div style="color:var(--text-muted);font-size:12px;margin-top:3px;">Shows Video shading bench, Engineering rack bay &amp; exterior access doors, Production, Audio, and B-Unit Replay/Graphics.</div>
+          </div>
+        </div>
+        <div class="media-card" onclick="openLightbox('assets/b2-cad.png', 'Official Game Creek Video GCV B2 (Sept 2025) CAD Schematic — Note curbside 14RU I/O & Power Panel by Front Stairs / EIC')">
+          <img src="assets/b2-cad.png" alt="GCV B2 2025 Official CAD Schematic" style="background:#ffffff;object-fit:contain;padding:6px;" />
+          <div class="media-caption">
+            <strong>GCV B2 (2025) — Official CAD w/ 14RU I/O</strong>
+            <div style="color:var(--text-muted);font-size:12px;margin-top:3px;">Bottom-right curbside by front stairs: explicit <code>14RU I/O</code> bay, <code>POWER PANEL</code>, EIC desk &amp; Racks 1101–1104.</div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="card" style="margin-top:16px;">

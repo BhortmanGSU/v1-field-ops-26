@@ -1,4 +1,4 @@
-const CACHE_NAME = "v1-field-ops-cache-v5";
+const CACHE_NAME = "v1-field-ops-cache-v6";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
@@ -10,7 +10,9 @@ const PRECACHE_ASSETS = [
   "./assets/icon.svg",
   "./assets/venue-exterior.jpg",
   "./assets/stadium-interior.jpg",
-  "./assets/truck-shading-bay.jpg"
+  "./assets/truck-shading-bay.jpg",
+  "./assets/peacock-cad.png",
+  "./assets/b2-cad.png"
 ];
 
 self.addEventListener("install", (event) => {
