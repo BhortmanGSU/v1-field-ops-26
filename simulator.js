@@ -137,9 +137,19 @@ export function renderSimulatorView(container, data, state, onStateChange) {
         </label>
       </div>
 
+      <div style="margin-bottom:12px;">
+        <label class="mono" style="font-size:11.5px;color:var(--text-muted);display:block;margin-bottom:5px;">JUMP TO ANY CAMERA (EASY MOBILE PICKER):</label>
+        <select id="camQuickSelectTop" class="search-input" style="max-width:100%;">
+          ${CAMERAS.map(
+            (c) => `<option value="${c.show}" ${c.show === activeCam.show ? "selected" : ""}>Show #${c.show} — ${c.name} (${c.tx} · ${c.cabling})</option>`
+          ).join("")}
+        </select>
+      </div>
+
       <div class="sim-layout">
         <div class="stadium-svg-wrap">
-          <svg class="stadium-svg" viewBox="0 0 1000 620" role="img" aria-label="Interactive State Farm Stadium broadcast camera layout">
+          <div class="pan-hint">← Swipe stadium map sideways to pan · Tap any pin →</div>
+          <svg class="stadium-svg pan-wide" viewBox="0 0 1000 620" role="img" aria-label="Interactive State Farm Stadium broadcast camera layout">
             <defs>
               <linearGradient id="turfGrad" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#14532d" />
@@ -430,6 +440,8 @@ export function renderSimulatorView(container, data, state, onStateChange) {
   container.querySelectorAll(".cam-pin").forEach((pin) => {
     pin.addEventListener("click", () => onStateChange({ selectedCamShow: pin.dataset.cam }));
   });
+  const selTop = container.querySelector("#camQuickSelectTop");
+  if (selTop) selTop.addEventListener("change", (e) => onStateChange({ selectedCamShow: e.target.value }));
   const sel = container.querySelector("#camQuickSelect");
   if (sel) sel.addEventListener("change", (e) => onStateChange({ selectedCamShow: e.target.value }));
 

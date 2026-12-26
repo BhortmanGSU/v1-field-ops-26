@@ -20,23 +20,23 @@
   <section class="lock-gate" id="lockGate" aria-label="Crew Access Gate">
     <div class="lock-card">
       <div class="lock-header">
-        <div class="brand-mark" style="width:44px;height:44px;font-size:17px;">V1</div>
+        <div class="brand-mark" style="width:46px;height:46px;font-size:18px;">V1</div>
         <div>
-          <h1 style="margin:0;font-size:19px;letter-spacing:-0.01em;">V1 Field Ops</h1>
-          <div class="mono" style="font-size:11.5px;color:var(--text-muted);">PROTECTED CREW BRIEF · AES-256-GCM</div>
+          <h1 style="margin:0;font-size:21px;letter-spacing:-0.01em;">V1 Field Ops</h1>
+          <div class="mono" style="font-size:12px;color:var(--text-muted);">PROTECTED CREW BRIEF · AES-256</div>
         </div>
       </div>
-      <p style="font-size:13px;color:#cbd5e1;margin:0 0 16px;">
-        Enter the crew passcode to decrypt the technical survey, camera/HDR simulator, routing matrix, and crew directory locally on your device.
+      <p style="font-size:14.5px;color:#cbd5e1;margin:0 0 18px;line-height:1.55;">
+        Enter the crew PIN to unlock the survey, I/O workbench, stadium simulator, and contacts offline on your phone.
       </p>
       <form id="unlockForm" autocomplete="off">
-        <label for="pinInput" class="mono" style="display:block;font-size:11px;color:var(--text-muted);margin-bottom:6px;">CREW PASSCODE</label>
+        <label for="pinInput" class="mono" style="display:block;font-size:12px;color:var(--text-muted);margin-bottom:6px;">CREW PIN</label>
         <input
           id="pinInput"
           type="password"
           inputmode="numeric"
           class="lock-input mono"
-          placeholder="Enter 4-digit PIN..."
+          placeholder="Enter PIN..."
           autocomplete="current-password"
           spellcheck="false"
           required
@@ -44,14 +44,11 @@
         />
         <label class="lock-remember">
           <input type="checkbox" id="rememberDevice" checked />
-          <span>Remember unlock on this device (works offline inside TV truck)</span>
+          <span>Keep unlocked offline on this device</span>
         </label>
         <div id="pinError" class="lock-error" role="alert"></div>
         <button type="submit" class="btn primary lock-submit" id="unlockBtn">Unlock Field Guide</button>
       </form>
-      <div class="mono" style="font-size:10.5px;color:var(--text-dim);margin-top:14px;text-align:center;">
-        Encrypted client-side (PBKDF2-SHA256 · 300k iters) · Zero plaintext crew data hosted publicly
-      </div>
     </div>
   </section>
 
@@ -73,18 +70,23 @@
           <span class="pulse-dot"></span>
           <span>OFFLINE PWA READY</span>
         </div>
-        <div class="mono" id="sidebarMeta" style="font-size:10.5px;color:var(--text-dim);padding:0 4px;"></div>
+        <div class="mono" id="sidebarMeta" style="font-size:11px;color:var(--text-dim);padding:0 4px;"></div>
       </div>
     </aside>
 
     <div class="main">
+      <!-- Compact single-row mobile header + desktop topbar -->
       <header class="topbar">
+        <div class="topbar-mobile-left">
+          <button class="icon-btn" id="drawerOpenBtn" aria-label="Open menu">☰</button>
+          <span class="topbar-page-title" id="mobilePageTitle">Overview &amp; Alerts</span>
+        </div>
         <div class="topbar-meta" id="topbarMeta"></div>
         <div class="topbar-actions">
-          <button class="btn primary" id="installBtn" style="display:none;">⬇ Install PWA</button>
-          <button class="btn" id="shareBtn">↗ Copy Link</button>
-          <button class="btn" id="printBtn">⎙ Print</button>
-          <button class="btn" id="lockBtn" title="Lock and clear cached decryption on this device">🔒 Lock</button>
+          <button class="btn primary" id="installBtn" style="display:none;">⬇ Install</button>
+          <button class="btn hide-mobile" id="shareBtn">↗ Copy Link</button>
+          <button class="btn hide-mobile" id="printBtn">⎙ Print</button>
+          <button class="btn" id="lockBtn" title="Lock device">🔒 <span class="hide-mobile">Lock</span></button>
         </div>
       </header>
 
@@ -92,13 +94,34 @@
     </div>
   </div>
 
+  <!-- Clean 5-Button Mobile Bottom Navigation (no sideways scrolling!) -->
   <nav class="mobile-nav" id="mobileNav" aria-label="Mobile Navigation" style="display:none;"></nav>
 
+  <!-- Mobile All-Sections Drawer Sheet -->
+  <div class="drawer-backdrop" id="mobileDrawer" aria-hidden="true">
+    <div class="drawer-sheet">
+      <div class="drawer-head">
+        <div>
+          <strong style="font-size:16px;" id="drawerTitle">V1 Field Ops</strong>
+          <div class="mono" style="font-size:11.5px;color:var(--text-muted);" id="drawerSub">Peacock A/B + B2 · State Farm Stadium</div>
+        </div>
+        <button class="icon-btn" id="drawerCloseBtn" aria-label="Close menu">✕</button>
+      </div>
+      <div class="drawer-grid" id="drawerGrid"></div>
+      <div class="drawer-actions">
+        <button class="btn" id="drawerShareBtn" style="flex:1;justify-content:center;">↗ Share Link</button>
+        <button class="btn" id="drawerPrintBtn" style="flex:1;justify-content:center;">⎙ Print</button>
+        <button class="btn" id="drawerLockBtn" style="flex:1;justify-content:center;color:#fca5a5;">🔒 Lock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Lightbox -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
     <div class="lightbox-inner">
-      <img id="lightboxImg" src="" alt="Expanded reference visual" />
+      <img id="lightboxImg" src="" alt="Expanded visual" />
       <div class="lightbox-bar">
-        <span id="lightboxCaption" style="font-size:12.5px;color:#cbd5e1;"></span>
+        <span id="lightboxCaption" style="font-size:13px;color:#cbd5e1;"></span>
         <button class="btn" id="lightboxClose">✕ Close</button>
       </div>
     </div>

@@ -83,7 +83,8 @@ const appState = {
   workbench: {
     group: "all",
     query: "",
-    selectedId: null,
+    expandedId: undefined,
+    expandAll: false,
     showAddForm: false,
     entries: saved.wbEntries || {},
     customChains: saved.wbCustomChains || [],
@@ -314,8 +315,9 @@ function renderTruck(el) {
 
       <!-- Exterior Side-of-Truck Visual Bay Diagram -->
       <div class="stadium-svg-wrap" style="margin-bottom:14px;">
-        <div class="mono" style="font-size:11px;color:#7dd3fc;padding:2px 6px 6px;">PEACOCK A-UNIT &amp; GCV B2 — CURBSIDE / EXTERIOR I/O BAY ARCHITECTURE</div>
-        <svg viewBox="0 0 920 190" style="width:100%;height:auto;">
+        <div class="pan-hint">← Swipe diagram sideways to pan · Full text breakdown below →</div>
+        <div class="mono" style="font-size:11px;color:#7dd3fc;padding:2px 6px 6px;">PEACOCK A-UNIT &amp; GCV B2 — EXTERIOR I/O SYSTEM SUMMARY</div>
+        <svg class="pan-wide" viewBox="0 0 920 190" style="width:100%;height:auto;">
           <rect x="8" y="10" width="625" height="170" rx="8" fill="#0d1524" stroke="#38bdf8" stroke-width="2" />
           <text x="320" y="29" text-anchor="middle" fill="#7dd3fc" font-size="11.5" font-family="monospace" font-weight="800">PEACOCKONE A-UNIT EXTERIOR I/O BELLY / TAILGATE BAYS (53' EXPANDO)</text>
 
@@ -396,8 +398,8 @@ function renderTruck(el) {
           .join("")}
       </div>
 
-      <div class="mono" style="font-size:11px;color:var(--text-muted);margin-bottom:6px;">OFFICIAL PEACOCKONE EXTERNAL ROUTER I/O RANGES (PEACOCK-ROUTER.PDF)</div>
-      <div class="table-wrap" style="margin-bottom:16px;">
+      <div class="mono" style="font-size:11.5px;color:var(--text-muted);margin-bottom:8px;">OFFICIAL PEACOCKONE EXTERNAL ROUTER I/O RANGES (PEACOCK-ROUTER.PDF)</div>
+      <div class="table-wrap mobile-stack-table" style="margin-bottom:16px;">
         <table>
           <thead><tr><th>Router I/O Block</th><th>Ports</th><th>Direction / Type</th><th>Fiesta Bowl Show Assignment</th></tr></thead>
           <tbody>
@@ -405,10 +407,10 @@ function renderTruck(el) {
               .map(
                 (r) => `
               <tr>
-                <td class="mono"><strong>${r.block}</strong></td>
-                <td class="mono">${r.count}</td>
-                <td class="mono" style="color:var(--signal-cyan);">${r.type}</td>
-                <td style="font-size:12px;color:#cbd5e1;">${r.typicalUse}</td>
+                <td class="mono" data-label="I/O Block"><strong>${r.block}</strong></td>
+                <td class="mono" data-label="Ports">${r.count}</td>
+                <td class="mono" data-label="Type" style="color:var(--signal-cyan);">${r.type}</td>
+                <td class="m-full" data-label="Show Assignment" style="color:#cbd5e1;">${r.typicalUse}</td>
               </tr>
             `
               )
@@ -417,8 +419,8 @@ function renderTruck(el) {
         </table>
       </div>
 
-      <div class="mono" style="font-size:11px;color:var(--text-muted);margin-bottom:6px;">OFFICIAL PEACOCKONE VIDEO SHADING MONITOR WALL (PEACOCK-VIDEO-MONITOR-WALL.PDF · 8 COLUMNS × 3 ROWS)</div>
-      <div class="table-wrap">
+      <div class="mono" style="font-size:11.5px;color:var(--text-muted);margin-bottom:8px;">OFFICIAL PEACOCKONE VIDEO SHADING MONITOR WALL (8 COLS × 3 ROWS)</div>
+      <div class="table-wrap mobile-stack-table">
         <table>
           <thead><tr><th>Col</th><th>Row A (4-Way Quads)</th><th>Row B (8-Way Splits)</th><th>Row C (Dedicated Shading Mon)</th><th>Recommended Seat</th></tr></thead>
           <tbody class="mono">
@@ -426,11 +428,11 @@ function renderTruck(el) {
               .map(
                 (w) => `
               <tr>
-                <td><strong>${w.col}</strong></td>
-                <td>${w.rowA}</td>
-                <td>${w.rowB}</td>
-                <td style="color:#86efac;"><strong>${w.rowC}</strong></td>
-                <td style="color:#fcd34d;">${w.seat}</td>
+                <td data-label="Col"><strong>${w.col}</strong></td>
+                <td data-label="Row A">${w.rowA}</td>
+                <td data-label="Row B">${w.rowB}</td>
+                <td data-label="Row C" style="color:#86efac;"><strong>${w.rowC}</strong></td>
+                <td data-label="Seat" style="color:#fcd34d;">${w.seat}</td>
               </tr>
             `
               )
@@ -467,8 +469,9 @@ function renderTruck(el) {
       </div>
       <div class="grid-2">
         <div class="stadium-svg-wrap">
+          <div class="pan-hint">← Swipe sideways to pan floorplan →</div>
           <div class="mono" style="font-size:11.5px;color:var(--signal-cyan);padding:4px 8px;">PEACOCK A-UNIT · 64' × 24' EXPANDO</div>
-          <svg viewBox="0 0 560 220" style="width:100%;height:auto;">
+          <svg class="pan-wide" viewBox="0 0 560 220" style="width:100%;height:auto;">
             <rect x="10" y="16" width="540" height="186" rx="10" fill="#0d1524" stroke="#38bdf8" stroke-width="2" />
             <rect x="20" y="26" width="112" height="166" rx="6" fill="#131e32" stroke="#334155" />
             <text x="76" y="50" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="monospace" font-weight="700">AUDIO</text>
@@ -507,8 +510,9 @@ function renderTruck(el) {
         </div>
 
         <div class="stadium-svg-wrap">
+          <div class="pan-hint">← Swipe sideways to pan floorplan →</div>
           <div class="mono" style="font-size:11.5px;color:var(--signal-amber);padding:4px 8px;">PEACOCK B-UNIT · 72' × 19' (W/ LIFTGATE)</div>
-          <svg viewBox="0 0 560 220" style="width:100%;height:auto;">
+          <svg class="pan-wide" viewBox="0 0 560 220" style="width:100%;height:auto;">
             <rect x="10" y="16" width="540" height="186" rx="10" fill="#0d1524" stroke="#f59e0b" stroke-width="2" />
             <rect x="20" y="26" width="125" height="166" rx="6" fill="#131e32" stroke="#334155" />
             <text x="82" y="75" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="monospace" font-weight="700">MAINT &amp;</text>
@@ -545,7 +549,8 @@ function renderTruck(el) {
           <span class="chip cyan">${VENUE_HIGHLIGHTS.compoundEnter}</span>
         </div>
         <div class="stadium-svg-wrap">
-          <svg viewBox="0 0 640 310" style="width:100%;height:auto;">
+          <div class="pan-hint">← Swipe compound map sideways to pan →</div>
+          <svg class="pan-wide" viewBox="0 0 640 310" style="width:100%;height:auto;">
             <rect x="8" y="8" width="624" height="294" rx="8" fill="#0b111c" stroke="#334155" />
             <rect x="210" y="110" width="95" height="65" rx="5" fill="rgba(239,68,68,0.08)" stroke="#ef4444" stroke-dasharray="4 3" />
             <text x="257" y="138" text-anchor="middle" fill="#fca5a5" font-size="10" font-family="monospace" font-weight="700">FUEL DEPOT</text>
@@ -585,11 +590,11 @@ function renderTruck(el) {
         <div class="card-header">
           <h2 class="card-title">Power Distribution &amp; Announce Booth Monitors</h2>
         </div>
-        <div class="table-wrap" style="margin-bottom:14px;">
+        <div class="table-wrap mobile-stack-table" style="margin-bottom:14px;">
           <table>
             <thead><tr><th>Unit</th><th>Phase / V</th><th>Amps/Leg</th><th>Cable / Conn</th><th>Source</th></tr></thead>
             <tbody class="mono">
-              ${POWER_LOADS.map((p) => `<tr><td>${p.unit}</td><td>${p.phase}</td><td>${p.amps}</td><td>${p.cable}</td><td>${p.source}</td></tr>`).join("")}
+              ${POWER_LOADS.map((p) => `<tr><td data-label="Unit"><strong>${p.unit}</strong></td><td data-label="Phase / V">${p.phase}</td><td data-label="Amps">${p.amps}</td><td data-label="Cable">${p.cable}</td><td data-label="Source">${p.source}</td></tr>`).join("")}
             </tbody>
           </table>
         </div>
@@ -680,20 +685,20 @@ function renderVenue(el) {
           <strong>Legacy Fiber Caveat:</strong> Permanent 2006-era house cable paths are heavily augmented with temporary SMPTE hybrid &amp; tactical single-mode fiber runs for multi-truck broadcasts. Coordinate permanent JBT/I/O patch points early with In-House Broadcast Eng <strong>${VENUE_HIGHLIGHTS.inHouseEng}</strong>.
         </div>
 
-        <div class="table-wrap" style="margin-bottom:14px;">
+        <div class="table-wrap mobile-stack-table" style="margin-bottom:14px;">
           <table>
             <thead><tr><th>Data / Fiber Service</th><th>Provider</th><th>BW</th><th>Port / Notes</th></tr></thead>
             <tbody class="mono">
-              ${DATA_SERVICES.map((d) => `<tr><td>${d.service}</td><td>${d.provider}</td><td>${d.bw}</td><td>${d.port}</td></tr>`).join("")}
+              ${DATA_SERVICES.map((d) => `<tr><td data-label="Service"><strong>${d.service}</strong></td><td data-label="Provider">${d.provider}</td><td data-label="BW">${d.bw}</td><td data-label="Port / Notes">${d.port}</td></tr>`).join("")}
             </tbody>
           </table>
         </div>
 
-        <div class="table-wrap">
+        <div class="table-wrap mobile-stack-table">
           <table>
             <thead><tr><th>Venue Space / Room</th><th>Exact Location (Survey p.4)</th></tr></thead>
             <tbody>
-              ${VENUE_ROOMS.map((r) => `<tr><td>${r.room}</td><td>${r.loc}</td></tr>`).join("")}
+              ${VENUE_ROOMS.map((r) => `<tr><td data-label="Space"><strong>${r.room}</strong></td><td class="m-full" data-label="Location">${r.loc}</td></tr>`).join("")}
             </tbody>
           </table>
         </div>
@@ -730,7 +735,8 @@ function renderSignals(el) {
         <span class="chip amber">GAL19 23C · 2.4m C-Band Backup</span>
       </div>
       <div class="stadium-svg-wrap">
-        <svg viewBox="0 0 980 245" style="width:100%;height:auto;">
+        <div class="pan-hint">← Swipe signal flow diagram sideways to pan →</div>
+        <svg class="pan-wide" viewBox="0 0 980 245" style="width:100%;height:auto;">
           <defs>
             <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
@@ -807,12 +813,12 @@ function renderSignals(el) {
         <div class="alert-action" style="background:var(--tally-red-bg);border-color:rgba(239,68,68,0.4);color:#fecaca;margin-bottom:10px;">
           ⚠ ${BMR_ROUTERS.kit23.warning}
         </div>
-        <div class="table-wrap">
+        <div class="table-wrap mobile-stack-table">
           <table>
             <thead><tr><th>In</th><th>Source</th><th>Output Mapping</th></tr></thead>
             <tbody class="mono">
               ${BMR_ROUTERS.kit23.inputs
-                .map((r) => `<tr ${r.port === 1 ? 'style="background:rgba(239,68,68,0.1);"' : ""}><td>${r.port}</td><td>${r.label}</td><td>${r.out}</td></tr>`)
+                .map((r) => `<tr ${r.port === 1 ? 'style="background:rgba(239,68,68,0.1);"' : ""}><td data-label="Input"><strong>In ${r.port}</strong></td><td data-label="Source">${r.label}</td><td data-label="Output">${r.out}</td></tr>`)
                 .join("")}
             </tbody>
           </table>
@@ -827,17 +833,17 @@ function renderSignals(el) {
         <div class="alert-action" style="background:var(--tally-red-bg);border-color:rgba(239,68,68,0.4);color:#fecaca;margin-bottom:10px;">
           ⚠ ${BMR_ROUTERS.kit24.warning}
         </div>
-        <div class="table-wrap" style="margin-bottom:10px;">
+        <div class="table-wrap mobile-stack-table" style="margin-bottom:10px;">
           <table>
             <thead><tr><th>In</th><th>Source (TNT Inbound)</th><th>Output Mapping</th></tr></thead>
             <tbody class="mono">
               ${BMR_ROUTERS.kit24.inputs
-                .map((r) => `<tr ${r.port === 1 ? 'style="background:rgba(239,68,68,0.14);"' : ""}><td>${r.port}</td><td>${r.label}</td><td>${r.out}</td></tr>`)
+                .map((r) => `<tr ${r.port === 1 ? 'style="background:rgba(239,68,68,0.14);"' : ""}><td data-label="Input"><strong>In ${r.port}</strong></td><td data-label="Source">${r.label}</td><td data-label="Output">${r.out}</td></tr>`)
                 .join("")}
             </tbody>
           </table>
         </div>
-        <div class="mono" style="font-size:11px;background:var(--bg-elev);padding:8px 10px;border-radius:6px;border:1px solid var(--border);color:#bae6fd;">
+        <div class="mono" style="font-size:12px;background:var(--bg-elev);padding:10px;border-radius:8px;border:1px solid var(--border);color:#bae6fd;word-break:break-word;">
           REMI KIT 24 IP · GW ${BMR_ROUTERS.kit24.network.gw} (/28) · DNF ${BMR_ROUTERS.kit24.network.dnf} · RVON ${BMR_ROUTERS.kit24.network.rvon} · BMR ${BMR_ROUTERS.kit24.network.bmr} · VPN ${BMR_ROUTERS.kit24.network.vpn}
         </div>
       </div>
@@ -846,11 +852,11 @@ function renderSignals(el) {
     <div class="grid-2" style="margin-top:16px;">
       <div class="card" style="margin-bottom:0;">
         <h3 class="card-title" style="margin-bottom:10px;">AWS SSMO Encoders (1 Gbps Switch)</h3>
-        <div class="table-wrap">
+        <div class="table-wrap mobile-stack-table">
           <table>
             <thead><tr><th>Enc</th><th>Input 1</th><th>Input 2</th><th>Status</th></tr></thead>
             <tbody class="mono">
-              ${SSMO_ENCODERS.map((s) => `<tr><td><strong>${s.encoder}</strong></td><td>${s.input1}</td><td>${s.input2}</td><td><span class="chip ${s.status.includes("Standby") ? "amber" : "green"}" style="padding:2px 6px;font-size:10px;">${s.status}</span></td></tr>`).join("")}
+              ${SSMO_ENCODERS.map((s) => `<tr><td data-label="Enc"><strong>${s.encoder}</strong></td><td data-label="In 1">${s.input1}</td><td data-label="In 2">${s.input2}</td><td data-label="Status"><span class="chip ${s.status.includes("Standby") ? "amber" : "green"}" style="padding:2px 7px;font-size:11px;">${s.status}</span></td></tr>`).join("")}
             </tbody>
           </table>
         </div>
@@ -858,11 +864,11 @@ function renderSignals(el) {
 
       <div class="card" style="margin-bottom:0;">
         <h3 class="card-title" style="margin-bottom:10px;">Appear Kit Video/Audio Returns (SDR!)</h3>
-        <div class="table-wrap">
+        <div class="table-wrap mobile-stack-table">
           <table>
             <thead><tr><th>RX</th><th>Path</th><th>Format</th><th>Audio</th></tr></thead>
             <tbody class="mono">
-              ${RX_RETURNS.map((r) => `<tr><td><strong>${r.rx}</strong></td><td>${r.path}</td><td style="color:#fcd34d;">${r.format}</td><td>${r.audio}</td></tr>`).join("")}
+              ${RX_RETURNS.map((r) => `<tr><td data-label="RX"><strong>${r.rx}</strong></td><td data-label="Path">${r.path}</td><td data-label="Format" style="color:#fcd34d;">${r.format}</td><td data-label="Audio">${r.audio}</td></tr>`).join("")}
             </tbody>
           </table>
         </div>
@@ -935,7 +941,7 @@ function renderSignals(el) {
         <button class="filter-pill ${appState.smpteFilter === "special" ? "active" : ""}" data-smptefilter="special">Arrivals &amp; Platforms (7a/8a/16/17)</button>
       </div>
 
-      <div class="table-wrap">
+      <div class="table-wrap mobile-stack-table">
         <table>
           <thead>
             <tr>
@@ -955,13 +961,13 @@ function renderSignals(el) {
                 const badgeCls = r.cableGroup === "smpte" ? "amber" : "cyan";
                 return `
                   <tr style="${entry.ok ? "opacity:0.65;" : ""}">
-                    <td><input type="checkbox" data-jbt-ok="${r.id}" ${entry.ok ? "checked" : ""} style="width:16px;height:16px;accent-color:#22c55e;cursor:pointer;" /></td>
-                    <td class="mono"><strong>#${r.show}</strong><div style="font-size:10.5px;color:var(--text-muted);">Svc ${r.svc}</div></td>
-                    <td><strong>${r.pos}</strong><div style="font-size:11px;color:var(--text-muted);">${r.model} · ${r.op}</div></td>
-                    <td class="mono"><span class="chip ${badgeCls}" style="padding:2px 7px;font-size:10.5px;">${r.cable}</span></td>
-                    <td><input type="text" class="jbt-input mono" data-jbt-box="${r.id}" placeholder="e.g. JBT-W50 / Temp" value="${(entry.box || "").replace(/"/g, "&quot;")}" /></td>
-                    <td><input type="text" class="jbt-input mono" data-jbt-port="${r.id}" placeholder="e.g. CCU-1 / IO-4" value="${(entry.port || "").replace(/"/g, "&quot;")}" /></td>
-                    <td style="font-size:11.5px;color:#cbd5e1;">${r.defaultNote}</td>
+                    <td data-label="Verified"><input type="checkbox" data-jbt-ok="${r.id}" ${entry.ok ? "checked" : ""} style="width:20px;height:20px;accent-color:#22c55e;cursor:pointer;" /></td>
+                    <td class="mono" data-label="Show / Svc"><strong>#${r.show}</strong> · Svc ${r.svc}</td>
+                    <td class="m-full" data-label="Position"><strong>${r.pos}</strong><div style="font-size:12.5px;color:var(--text-muted);">${r.model} · ${r.op}</div></td>
+                    <td class="mono" data-label="Cable"><span class="chip ${badgeCls}" style="padding:2px 8px;font-size:11px;">${r.cable}</span></td>
+                    <td class="m-full" data-label="House JBT / Box"><input type="text" class="jbt-input mono" data-jbt-box="${r.id}" placeholder="e.g. JBT-W50 / Temp" value="${(entry.box || "").replace(/"/g, "&quot;")}" /></td>
+                    <td class="m-full" data-label="Truck Port / CCU"><input type="text" class="jbt-input mono" data-jbt-port="${r.id}" placeholder="e.g. CCU-1 / IO-4" value="${(entry.port || "").replace(/"/g, "&quot;")}" /></td>
+                    <td class="m-full" data-label="Notes" style="color:#cbd5e1;">${r.defaultNote}</td>
                   </tr>
                 `;
               })
@@ -976,14 +982,14 @@ function renderSignals(el) {
         <div>
           <h2 class="card-title">Complete REMI Transmission Matrix (TX 1–30 · All 1080p 59.94 HDR)</h2>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;width:100%;">
           <input id="txSearch" class="search-input" type="search" placeholder="Search TX, cam, operator, GPO..." value="${appState.txQuery}" />
           <button class="filter-pill ${appState.txFilter === "all" ? "active" : ""}" data-txfilter="all">All (30)</button>
           <button class="filter-pill ${appState.txFilter === "gpo" ? "active" : ""}" data-txfilter="gpo">GPO Tally (18)</button>
           <button class="filter-pill ${appState.txFilter === "uplink" ? "active" : ""}" data-txfilter="uplink">Backed Up (11)</button>
         </div>
       </div>
-      <div class="table-wrap">
+      <div class="table-wrap mobile-stack-table">
         <table>
           <thead><tr><th>TX</th><th>Path / Camera</th><th>Tally</th><th>Audio</th><th>Backup</th><th>Audio Routing / Notes</th></tr></thead>
           <tbody>
@@ -991,12 +997,12 @@ function renderSignals(el) {
               .map(
                 (r) => `
               <tr>
-                <td class="mono"><strong>TX ${r.tx}</strong></td>
-                <td><strong>${r.path}</strong></td>
-                <td class="mono">${r.tally !== "NO" ? `<span class="chip red" style="padding:2px 6px;font-size:10px;">${r.tally}</span>` : "—"}</td>
-                <td class="mono">${r.audioCh}</td>
-                <td class="mono" style="color:${r.uplink !== "—" ? "#fcd34d" : "var(--text-dim)"};">${r.uplink}</td>
-                <td style="font-size:12px;color:#cbd5e1;">${r.notes}<div style="color:var(--text-muted);font-size:11px;margin-top:2px;">${r.audioSummary}</div></td>
+                <td class="mono" data-label="TX Path"><strong>TX ${r.tx}</strong></td>
+                <td class="m-full" data-label="Camera"><strong>${r.path}</strong></td>
+                <td class="mono" data-label="Tally">${r.tally !== "NO" ? `<span class="chip red" style="padding:2px 7px;font-size:11px;">${r.tally}</span>` : "—"}</td>
+                <td class="mono" data-label="Audio">${r.audioCh}</td>
+                <td class="mono" data-label="Backup" style="color:${r.uplink !== "—" ? "#fcd34d" : "var(--text-dim)"};">${r.uplink}</td>
+                <td class="m-full" data-label="Notes / Audio" style="color:#cbd5e1;">${r.notes}<div style="color:var(--text-muted);font-size:12.5px;margin-top:3px;">${r.audioSummary}</div></td>
               </tr>
             `
               )
@@ -1240,9 +1246,9 @@ function renderContacts(el) {
       ${groups
         .map(
           (g) => `
-        <div style="margin-bottom:16px;">
-          <div class="mono" style="font-size:11.5px;color:var(--signal-cyan);margin-bottom:8px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">${g}</div>
-          <div class="table-wrap">
+        <div style="margin-bottom:18px;">
+          <div class="mono" style="font-size:12px;color:var(--signal-cyan);margin-bottom:8px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">${g}</div>
+          <div class="table-wrap mobile-stack-table">
             <table>
               <thead><tr><th>Name</th><th>Role</th><th>Phone</th><th>Email</th></tr></thead>
               <tbody>
@@ -1251,10 +1257,10 @@ function renderContacts(el) {
                   .map(
                     (c) => `
                   <tr>
-                    <td><strong>${c.name}</strong></td>
-                    <td style="color:#cbd5e1;">${c.role}</td>
-                    <td class="mono"><a href="tel:${c.phone.replace(/[^0-9+]/g, "")}">${c.phone}</a></td>
-                    <td class="mono" style="font-size:11.5px;">${c.email ? `<a href="mailto:${c.email}">${c.email}</a>` : "—"}</td>
+                    <td data-label="Name"><strong>${c.name}</strong></td>
+                    <td data-label="Role" style="color:#cbd5e1;">${c.role}</td>
+                    <td data-label="Call"><a class="call-pill" href="tel:${c.phone.replace(/[^0-9+]/g, "")}">☎ ${c.phone}</a></td>
+                    <td class="mono" data-label="Email" style="font-size:12.5px;word-break:break-all;">${c.email ? `<a href="mailto:${c.email}">${c.email}</a>` : "—"}</td>
                   </tr>
                 `
                   )
@@ -1271,11 +1277,11 @@ function renderContacts(el) {
     <div class="grid-2">
       <div class="card" style="margin-bottom:0;">
         <h2 class="card-title" style="margin-bottom:10px;">Unity / RVON Comms Matrix (REMI Kit 24)</h2>
-        <div class="table-wrap" style="margin-bottom:12px;">
+        <div class="table-wrap mobile-stack-table" style="margin-bottom:12px;">
           <table>
             <thead><tr><th>Ch</th><th>Alpha</th><th>Description</th></tr></thead>
             <tbody class="mono">
-              ${UNITY_COMMS.map((u) => `<tr><td><strong>${u.ch}</strong></td><td style="color:var(--signal-cyan);">${u.alpha}</td><td style="font-family:var(--font-sans);">${u.desc}</td></tr>`).join("")}
+              ${UNITY_COMMS.map((u) => `<tr><td data-label="Ch"><strong>${u.ch}</strong></td><td data-label="Alpha" style="color:var(--signal-cyan);">${u.alpha}</td><td data-label="Channel" style="font-family:var(--font-sans);">${u.desc}</td></tr>`).join("")}
             </tbody>
           </table>
         </div>
@@ -1334,13 +1340,26 @@ function renderContacts(el) {
   }
 }
 
+function setDrawerOpen(open) {
+  const dr = document.getElementById("mobileDrawer");
+  if (!dr) return;
+  dr.classList.toggle("open", open);
+  dr.setAttribute("aria-hidden", open ? "false" : "true");
+}
+
 function renderNav() {
   if (!DATA) return;
   const openAlerts = DATA.V1_ALERTS.filter((a) => !appState.resolvedAlerts[a.id]).length;
   const sideNav = document.getElementById("sidebarNav");
   const mobileNav = document.getElementById("mobileNav");
+  const drawerGrid = document.getElementById("drawerGrid");
+  const mTitle = document.getElementById("mobilePageTitle");
 
-  const html = TABS.map(
+  const activeTabObj = TABS.find((t) => t.id === appState.tab) || TABS[0];
+  if (mTitle) mTitle.textContent = activeTabObj.label;
+
+  // Full desktop sidebar
+  sideNav.innerHTML = TABS.map(
     (t) => `
     <button class="nav-btn ${appState.tab === t.id ? "active" : ""}" data-tab="${t.id}">
       <span class="nav-icon">${t.icon}</span>
@@ -1350,16 +1369,51 @@ function renderNav() {
   `
   ).join("");
 
-  sideNav.innerHTML = html;
-  mobileNav.innerHTML = html;
+  // Clean 5-button mobile bottom bar (no horizontal scroll!)
+  const PRIMARY_MOBILE = [
+    { id: "overview", icon: "◉", label: "Home" },
+    { id: "workbench", icon: "⟁", label: "I/O Flow" },
+    { id: "simulator", icon: "◎", label: "Stadium" },
+    { id: "truck", icon: "▣", label: "Truck" }
+  ];
+  const isMoreActive = !PRIMARY_MOBILE.some((p) => p.id === appState.tab);
+  mobileNav.innerHTML =
+    PRIMARY_MOBILE.map(
+      (t) => `
+      <button class="nav-btn ${appState.tab === t.id ? "active" : ""}" data-tab="${t.id}">
+        <span class="nav-icon">${t.icon}</span>
+        <span>${t.label}</span>
+      </button>
+    `
+    ).join("") +
+    `<button class="nav-btn ${isMoreActive ? "active" : ""}" id="mobileMoreBtn">
+      <span class="nav-icon">☰</span>
+      <span>More</span>
+    </button>`;
+
+  // Slide-up All-Sections Drawer
+  if (drawerGrid) {
+    drawerGrid.innerHTML = TABS.map(
+      (t) => `
+      <button class="drawer-item ${appState.tab === t.id ? "active" : ""}" data-tab="${t.id}">
+        <span class="drawer-item-icon">${t.icon}</span>
+        <span class="drawer-item-title">${t.label}</span>
+      </button>
+    `
+    ).join("");
+  }
 
   document.querySelectorAll("[data-tab]").forEach((btn) => {
     btn.addEventListener("click", () => {
       appState.tab = btn.dataset.tab;
+      setDrawerOpen(false);
       window.scrollTo({ top: 0, behavior: "smooth" });
       render();
     });
   });
+
+  const moreBtn = document.getElementById("mobileMoreBtn");
+  if (moreBtn) moreBtn.addEventListener("click", () => setDrawerOpen(true));
 }
 
 function render() {
@@ -1492,6 +1546,38 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   const lockBtn = document.getElementById("lockBtn");
   if (lockBtn) lockBtn.addEventListener("click", lockApp);
+
+  const drawerOpenBtn = document.getElementById("drawerOpenBtn");
+  const drawerCloseBtn = document.getElementById("drawerCloseBtn");
+  const drawerEl = document.getElementById("mobileDrawer");
+  if (drawerOpenBtn) drawerOpenBtn.addEventListener("click", () => setDrawerOpen(true));
+  if (drawerCloseBtn) drawerCloseBtn.addEventListener("click", () => setDrawerOpen(false));
+  if (drawerEl) {
+    drawerEl.addEventListener("click", (e) => {
+      if (e.target === drawerEl) setDrawerOpen(false);
+    });
+  }
+  const drawerLockBtn = document.getElementById("drawerLockBtn");
+  if (drawerLockBtn) {
+    drawerLockBtn.addEventListener("click", () => {
+      setDrawerOpen(false);
+      lockApp();
+    });
+  }
+  const drawerPrintBtn = document.getElementById("drawerPrintBtn");
+  if (drawerPrintBtn) {
+    drawerPrintBtn.addEventListener("click", () => {
+      setDrawerOpen(false);
+      window.print();
+    });
+  }
+  const drawerShareBtn = document.getElementById("drawerShareBtn");
+  if (drawerShareBtn) {
+    drawerShareBtn.addEventListener("click", () => {
+      setDrawerOpen(false);
+      document.getElementById("shareBtn")?.click();
+    });
+  }
 
   const installBtn = document.getElementById("installBtn");
   if (installBtn) {
